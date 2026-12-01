@@ -98,9 +98,9 @@ RUN mkdir -p /app/logs \
     && chmod 750 /app/logs
 
 # Set environment variables
-ENV ASPNETCORE_ENVIRONMENT=Docker
-ENV ASPNETCORE_URLS=http://+:8080
-ENV ASPNETCORE_HTTP_PORTS=8080
+ENV ASPNETCORE_ENVIRONMENT=Docker \
+    ASPNETCORE_URLS=http://+:8080 \
+    ASPNETCORE_HTTP_PORTS=8080
 
 # Switch to non-root user
 USER 1001:1001
