@@ -33,8 +33,8 @@ public static class MustangJarLocator
     /// </summary>
     /// <param name="directory">The directory containing the jar.</param>
     /// <returns>
-    /// The version, or <see langword="null"/> when the jar is missing, unreadable
-    /// or does not contain a valid version.
+    /// The release or snapshot version, or <see langword="null"/> when the jar is missing,
+    /// unreadable, or does not contain a supported version.
     /// </returns>
     /// <exception cref="ArgumentException">Thrown when <paramref name="directory"/> is null or whitespace.</exception>
     public static string? ReadVersion(string directory)
@@ -48,7 +48,20 @@ public static class MustangJarLocator
 
         string? version = ReadVersionFromJar(path);
 
-        return version is not null && Version.TryParse(version, out _) ? version : null;
+        if (version is null)
+        {
+            return null;
+        }
+
+        const string snapshotSuffix = "-SNAPSHOT";
+
+        string numvericVersion = version.EndsWith(
+            snapshotSuffix,
+            StringComparison.Ordinal)
+            ? version[..ˆsnapshotSuffix.Length]
+            : version;
+
+        return Version.TryParse(numvericVersion, out _) ? version : null;
     }
 
     private static string? FindJarPath(string directory)
