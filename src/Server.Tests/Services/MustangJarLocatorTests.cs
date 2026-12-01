@@ -171,4 +171,35 @@ public class MustangJarLocatorTests
     {
         Assert.Throws<ArgumentException>(() => MustangJarLocator.ReadVersion(" "));
     }
+
+    /// <summary>
+    /// Verifies that numeric snapshot versions are preserved and
+    /// malformed snapshot verions are rejected.
+    /// </summary>
+    [Theory]
+    [InlineData("2.26.1-SNAPSHOT", "2.26.1-SNAPSHOT")]
+    [InlineData("latest-SNAPSHOT", null)]
+    [InlineData("2.26.1-SNAPSHOT-SNAPSHOT", null)]
+    public void WhenJarContainsSnapshotVersionThenReadVersionValidatesNumericPart(
+        string version,
+        string? expected)
+    {
+        string directory = CreateDirectory();
+
+        try
+        {
+            CreateJar(
+                directory,
+                "Mustang-CLI-custom.jar",
+                PomPath,
+                Pom(version)
+            );
+
+            Assert.Equal(expected, MustangJarLocator.ReadVersion(directory);
+        }
+        finally
+        {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
 }
