@@ -1,0 +1,19 @@
+services:
+  validator:
+    image: docentrec-validator:custom
+    build:
+      context: ./src
+      dockerfile: Dockerfile
+      args:
+        MUSTANG_COMMIT: 0abf1abf24934d327ffa0366f4ec334a0a84883b
+    ports:
+      - "127.0.0.1:8080:8080"
+    restart: unless-stopped
+    init: true
+    mem_limit: 2g
+    cpus: 2
+    pids_limit: 256
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
